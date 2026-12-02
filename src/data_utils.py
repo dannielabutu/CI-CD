@@ -2,8 +2,9 @@ import pandas as pd
 
 
 def clean_numeric_columns(series: pd.Series) -> pd.Series:
-    cleaned  = series.mask(series < 0)
+    cleaned = series.mask(series < 0)
     return cleaned.fillna(cleaned.median())
+
 
 def summarize_dataframe(df: pd.DataFrame) -> dict:
     """
